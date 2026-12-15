@@ -1,0 +1,5 @@
+write /tmp/zz_mtk_volte_fix.rc /system/etc/init/zz_mtk_volte_fix.rc
+sif /system/etc/init/zz_mtk_volte_fix.rc mode 0100644
+sif /system/etc/init/zz_mtk_volte_fix.rc uid 0
+sif /system/etc/init/zz_mtk_volte_fix.rc gid 0
+ea_set -f /tmp/sel_system_file /system/etc/init/zz_mtk_volte_fix.rc security.selinux

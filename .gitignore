@@ -1,0 +1,31 @@
+# Large/flashable images (kept locally, not in Git)
+*.img
+*.img.gz
+*.img.xz
+# APK signature sidecars
+*.idsig
+# Upstream GSI framework jars extracted for reference
+/fw/
+# Temporary/disassembly/scan working dirs
+/smali_tmp/
+/mtk_scan/
+/mtk_tc_smali/
+/mtk_tc_smali2/
+/gsitelephony_smali/
+/stubs_smali/
+# Superseded intermediate framework jars (final is framework-mtk11.jar)
+/framework-mtk.jar
+/framework-mtk[2-9].jar
+/framework-mtk10.jar
+# Superseded intermediate IMS jars (final is ims-common-mtk5.jar)
+/ims-common-mtk.jar
+/ims-common-mtk[2-4].jar
+/mediatek-ims-common-patched.jar
+/mediatek-ims-common-patched2.jar
+# Superseded intermediate APKs (final is ImsService_patched_signed6.apk)
+/ImsService_patched_signed.apk
+/ImsService_patched_signed[2-5].apk
+/telephony-common-mtk2.jar
+/telephony-common-mtk3.jar
+# Scratch
+/classes.dex

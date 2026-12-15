@@ -1,0 +1,41 @@
+# ZPD-M802 MT6853 China Telecom VoLTE/IMS workaround
+# Keep ViLTE off and force CT VoLTE; apply before RIL reads props.
+on early-init
+    setprop persist.vendor.vilte_support 0
+    setprop persist.vendor.mtk.vilte.enable 0
+    setprop persist.vendor.mtk_dynamic_ims_switch 0
+    setprop persist.dbg.volte_avail_ovr 1
+    setprop persist.vendor.mtk_ct_volte_support 1
+    setprop persist.vendor.mtk.volte.enable 3
+    setprop persist.vendor.radio.volte_state 3
+    setprop persist.vendor.volte_support 1
+
+on init
+    setprop persist.vendor.vilte_support 0
+    setprop persist.vendor.mtk.vilte.enable 0
+    setprop persist.vendor.mtk_dynamic_ims_switch 0
+    setprop persist.dbg.volte_avail_ovr 1
+    setprop persist.vendor.mtk_ct_volte_support 1
+    setprop persist.vendor.mtk.volte.enable 3
+    setprop persist.vendor.radio.volte_state 3
+    setprop persist.vendor.volte_support 1
+
+on early-boot
+    setprop persist.vendor.vilte_support 0
+    setprop persist.vendor.mtk.vilte.enable 0
+    setprop persist.vendor.mtk_dynamic_ims_switch 0
+    setprop persist.dbg.volte_avail_ovr 1
+    setprop persist.vendor.mtk_ct_volte_support 1
+    setprop persist.vendor.mtk.volte.enable 3
+    setprop persist.vendor.radio.volte_state 3
+    setprop persist.vendor.volte_support 1
+
+on property:vendor.ril.mtk=1
+    setprop persist.vendor.vilte_support 0
+    setprop persist.vendor.mtk.vilte.enable 0
+    setprop persist.vendor.mtk_dynamic_ims_switch 0
+    setprop persist.dbg.volte_avail_ovr 1
+    setprop persist.vendor.mtk_ct_volte_support 1
+    setprop persist.vendor.mtk.volte.enable 3
+    setprop persist.vendor.radio.volte_state 3
+    setprop persist.vendor.volte_support 1

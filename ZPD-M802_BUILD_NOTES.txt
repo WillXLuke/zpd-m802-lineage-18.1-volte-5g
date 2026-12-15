@@ -1,0 +1,69 @@
+Device: MediaTek MT6853 tablet ZPD-M802 (build M802_21082622, baseband MOLY.NR15.R3.MP6.MP.V36.3)
+Base GSI: lineage-18.1-20240121-UNOFFICIAL-arm64_bvS.img
+
+Working image files:
+  ZPD-M802_lineage-18.1-20240121-UNOFFICIAL-arm64_bvS_5G_VoLTE.img          (raw ext4, 1884483584 bytes)
+  ZPD-M802_lineage-18.1-20240121-UNOFFICIAL-arm64_bvS_5G_VoLTE_sparse.img   (fastboot sparse)
+  ZPD-M802_lineage-18.1-20240121-UNOFFICIAL-arm64_bvS_5G_VoLTE.sha256
+
+Flash:
+  adb reboot fastboot
+  fastboot flash system ZPD-M802_lineage-18.1-20240121-UNOFFICIAL-arm64_bvS_5G_VoLTE_sparse.img
+  fastboot reboot
+
+Baked system-image changes:
+  /system/framework/framework-mtk.jar       framework-mtk11.jar
+    - ImsCallSession.miSession non-final
+    - ImsCallSession$IImsCallSessionListenerProxy public
+    - MTK ImsCallSession$Listener callback stubs added
+    - ImsCallSessionListener transfer callback stubs added
+  /system/framework/ims-common-mtk.jar      ims-common-mtk5.jar
+    - ImsManager.createCallSession(ImsCallProfile) private -> protected
+  /system/priv-app/ImsService/ImsService.apk ImsService_patched_signed6.apk
+    - onTurnOnIms calls turnOnIms/turnOnVolte
+    - ImsCallSessionProxy no longer calls ImsVTProviderUtil.getInstance() (Binder-thread Looper crash)
+    - IMS bearer confirm + VT init fixes
+  /system/etc/init/zz_mtk_volte_fix.rc
+    - forces at early-init/init/early-boot/vendor.ril.mtk trigger:
+      persist.vendor.vilte_support=0
+      persist.vendor.mtk.vilte.enable=0
+      persist.vendor.mtk_dynamic_ims_switch=0
+      persist.dbg.volte_avail_ovr=1
+      persist.vendor.mtk_ct_volte_support=1
+      persist.vendor.mtk.volte.enable=3
+      persist.vendor.radio.volte_state=3
+      persist.vendor.volte_support=1
+
+Verified on device:
+  - overrides wrong vendor/persisted values on boot (tested by pre-setting wrong values)
+  - IMS registration: +CIREGU: 1,5 / +CIREG: 2,1,5
+  - MmTel capabilities: Voice=true, SMS=true, Video=false, UT=true
+  - ImsService runs from /system/priv-app/ImsService only (no data-app update needed)
+  - Outgoing IMS call 10000: mCallState=2 / mForegroundCallState=1 ACTIVE, ImsCall ESTABLISHED, SIP 200
+  - Hangup clean: ImsReasonInfo {504,0,null} LOCAL
+
+Device modem SBP values set and persisted in modem NV:
+  AT+ESBP=5,"SBP_HVOLTE_ENABLE",1
+  AT+ESBP=5,"SBP_CT_HVOLTE_DEFAULT_VOPS_MODE",1
+
+Signal meter fix (added after call fix):
+  Actual measurements:
+    - 5G NR cell: n78, NR-ARFCN 627264 (3408.96 MHz), PCI 514, TAC 5833482
+    - NR SS-RSRP -102..-105 dBm, SS-RSRQ -3..-6 dB, SS-SINR +2..+10 dB
+    - LTE B3 fallback: RSRP -94 dBm, RSRQ -5 dB, RSSNR 18 dB, level 4/4 bars
+    - No band lock found; device correctly camps China Telecom n78/n1 SA.
+  Problem was signal-bar mapping, not RF failure:
+    - GSI carrier default was Android-12-style 5G NR RSRP thresholds
+      [-110, -90, -80, -65] dBm, and parameters_use_for_5g_nr_signal_bar=1.
+    - At RSRP -104 dBm that gave level=1 (1 bar) despite good RSRQ/SINR.
+  Baked fix in framework-mtk11.jar (classes3.dex):
+    - CarrierConfigManager.sDefaults 5g_nr_ssrsrp_thresholds_int_array
+      -> [-125, -115, -105, -95] dBm (Android 11 / API 30 defaults)
+    - CellSignalStrengthNr default RSRP threshold arrays updated to match.
+  Result after flash:
+    - 5g_nr_ssrsrp_thresholds_int_array = [-125, -115, -105, -95]
+    - RSRP -104 dBm now maps to level=3 (3/4 bars)
+    - IMS still registered (+CIREGU: 1,5) and call 10000 still works.
+  Previous calls-only image kept as:
+    ZPD-M802_lineage-18.1-20240121-UNOFFICIAL-arm64_bvS_5G_VoLTE_pre_signal_fix.img
+    ZPD-M802_lineage-18.1-20240121-UNOFFICIAL-arm64_bvS_5G_VoLTE_pre_signal_fix_sparse.img

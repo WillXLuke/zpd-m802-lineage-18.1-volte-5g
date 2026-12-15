@@ -1,0 +1,119 @@
+rm /system/priv-app/TeleService/TeleService.apk
+rm /system/priv-app/Telecom/Telecom.apk
+rm /system/priv-app/TelephonyProvider/TelephonyProvider.apk
+rm /system/system_ext/priv-app/CarrierConfig/CarrierConfig.apk
+rm /system/framework/framework.jar
+rm /system/framework/telephony-common.jar
+rm /system/framework/ims-common.jar
+rm /init.environ.rc
+rm /system/etc/selinux/plat_service_contexts
+write init.environ.new5.rc /init.environ.rc
+sif /init.environ.rc mode 0100750
+sif /init.environ.rc uid 0
+sif /init.environ.rc gid 2000
+ea_set -f /tmp/sel_rootfs /init.environ.rc security.selinux
+write framework-mtk2.jar /system/framework/framework-mtk.jar
+sif /system/framework/framework-mtk.jar mode 0100644
+sif /system/framework/framework-mtk.jar uid 0
+sif /system/framework/framework-mtk.jar gid 0
+ea_set -f /tmp/sel_system_file /system/framework/framework-mtk.jar security.selinux
+write ims-common-mtk2.jar /system/framework/ims-common-mtk.jar
+sif /system/framework/ims-common-mtk.jar mode 0100644
+sif /system/framework/ims-common-mtk.jar uid 0
+sif /system/framework/ims-common-mtk.jar gid 0
+ea_set -f /tmp/sel_system_file /system/framework/ims-common-mtk.jar security.selinux
+write /home/durian/Desktop/mtk_tecno_extra/tecno-telephony-common.jar /system/framework/telephony-common-mtk.jar
+sif /system/framework/telephony-common-mtk.jar mode 0100644
+sif /system/framework/telephony-common-mtk.jar uid 0
+sif /system/framework/telephony-common-mtk.jar gid 0
+ea_set -f /tmp/sel_system_file /system/framework/telephony-common-mtk.jar security.selinux
+write mtk-stubs.jar /system/framework/mediatek-stubs.jar
+sif /system/framework/mediatek-stubs.jar mode 0100644
+sif /system/framework/mediatek-stubs.jar uid 0
+sif /system/framework/mediatek-stubs.jar gid 0
+ea_set -f /tmp/sel_system_file /system/framework/mediatek-stubs.jar security.selinux
+write mediatek-res_signed.apk /system/framework/mediatek-res.apk
+sif /system/framework/mediatek-res.apk mode 0100644
+sif /system/framework/mediatek-res.apk uid 0
+sif /system/framework/mediatek-res.apk gid 0
+ea_set -f /tmp/sel_system_file /system/framework/mediatek-res.apk security.selinux
+write /home/durian/Desktop/mtk_tecno/mediatek-telephony-base.jar /system/framework/mediatek-telephony-base.jar
+sif /system/framework/mediatek-telephony-base.jar mode 0100644
+sif /system/framework/mediatek-telephony-base.jar uid 0
+sif /system/framework/mediatek-telephony-base.jar gid 0
+ea_set -f /tmp/sel_system_file /system/framework/mediatek-telephony-base.jar security.selinux
+write /home/durian/Desktop/mtk_tecno/mediatek-telephony-common.jar /system/framework/mediatek-telephony-common.jar
+sif /system/framework/mediatek-telephony-common.jar mode 0100644
+sif /system/framework/mediatek-telephony-common.jar uid 0
+sif /system/framework/mediatek-telephony-common.jar gid 0
+ea_set -f /tmp/sel_system_file /system/framework/mediatek-telephony-common.jar security.selinux
+write /home/durian/Desktop/mtk_tecno/mediatek-common.jar /system/framework/mediatek-common.jar
+sif /system/framework/mediatek-common.jar mode 0100644
+sif /system/framework/mediatek-common.jar uid 0
+sif /system/framework/mediatek-common.jar gid 0
+ea_set -f /tmp/sel_system_file /system/framework/mediatek-common.jar security.selinux
+write /home/durian/Desktop/mtk_tecno/mediatek-ims-common.jar /system/framework/mediatek-ims-common.jar
+sif /system/framework/mediatek-ims-common.jar mode 0100644
+sif /system/framework/mediatek-ims-common.jar uid 0
+sif /system/framework/mediatek-ims-common.jar gid 0
+ea_set -f /tmp/sel_system_file /system/framework/mediatek-ims-common.jar security.selinux
+write /home/durian/Desktop/mtk_tecno/mediatek-ims-base.jar /system/framework/mediatek-ims-base.jar
+sif /system/framework/mediatek-ims-base.jar mode 0100644
+sif /system/framework/mediatek-ims-base.jar uid 0
+sif /system/framework/mediatek-ims-base.jar gid 0
+ea_set -f /tmp/sel_system_file /system/framework/mediatek-ims-base.jar security.selinux
+write /home/durian/Desktop/mtk_tecno/mediatek-telecom-common.jar /system/framework/mediatek-telecom-common.jar
+sif /system/framework/mediatek-telecom-common.jar mode 0100644
+sif /system/framework/mediatek-telecom-common.jar uid 0
+sif /system/framework/mediatek-telecom-common.jar gid 0
+ea_set -f /tmp/sel_system_file /system/framework/mediatek-telecom-common.jar security.selinux
+write /home/durian/Desktop/mtk_signed/MtkTeleService_signed.apk /system/priv-app/TeleService/TeleService.apk
+write /home/durian/Desktop/android_tablet_backup/Telecom.apk /system/priv-app/Telecom/Telecom.apk
+write /home/durian/Desktop/mtk_signed/MtkTelephonyProvider_signed.apk /system/priv-app/TelephonyProvider/TelephonyProvider.apk
+write /home/durian/Desktop/mtk_signed/MtkCarrierConfig_signed.apk /system/system_ext/priv-app/CarrierConfig/CarrierConfig.apk
+sif /system/priv-app/TeleService/TeleService.apk mode 0100644
+sif /system/priv-app/TeleService/TeleService.apk uid 0
+sif /system/priv-app/TeleService/TeleService.apk gid 0
+ea_set -f /tmp/sel_system_file /system/priv-app/TeleService/TeleService.apk security.selinux
+sif /system/priv-app/Telecom/Telecom.apk mode 0100644
+sif /system/priv-app/Telecom/Telecom.apk uid 0
+sif /system/priv-app/Telecom/Telecom.apk gid 0
+ea_set -f /tmp/sel_system_file /system/priv-app/Telecom/Telecom.apk security.selinux
+sif /system/priv-app/TelephonyProvider/TelephonyProvider.apk mode 0100644
+sif /system/priv-app/TelephonyProvider/TelephonyProvider.apk uid 0
+sif /system/priv-app/TelephonyProvider/TelephonyProvider.apk gid 0
+ea_set -f /tmp/sel_system_file /system/priv-app/TelephonyProvider/TelephonyProvider.apk security.selinux
+sif /system/system_ext/priv-app/CarrierConfig/CarrierConfig.apk mode 0100644
+sif /system/system_ext/priv-app/CarrierConfig/CarrierConfig.apk uid 0
+sif /system/system_ext/priv-app/CarrierConfig/CarrierConfig.apk gid 0
+ea_set -f /tmp/sel_system_file /system/system_ext/priv-app/CarrierConfig/CarrierConfig.apk security.selinux
+mkdir /system/priv-app/ImsService
+sif /system/priv-app/ImsService mode 040755
+sif /system/priv-app/ImsService uid 0
+sif /system/priv-app/ImsService gid 0
+ea_set -f /tmp/sel_system_file /system/priv-app/ImsService security.selinux
+write /home/durian/Desktop/mtk_signed/ImsService_signed.apk /system/priv-app/ImsService/ImsService.apk
+sif /system/priv-app/ImsService/ImsService.apk mode 0100644
+sif /system/priv-app/ImsService/ImsService.apk uid 0
+sif /system/priv-app/ImsService/ImsService.apk gid 0
+ea_set -f /tmp/sel_system_file /system/priv-app/ImsService/ImsService.apk security.selinux
+mkdir /system/priv-app/MtkTelephonyAssist
+sif /system/priv-app/MtkTelephonyAssist mode 040755
+sif /system/priv-app/MtkTelephonyAssist uid 0
+sif /system/priv-app/MtkTelephonyAssist gid 0
+ea_set -f /tmp/sel_system_file /system/priv-app/MtkTelephonyAssist security.selinux
+write /home/durian/Desktop/mtk_signed/MtkTelephonyAssist_signed.apk /system/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk
+sif /system/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk mode 0100644
+sif /system/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk uid 0
+sif /system/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk gid 0
+ea_set -f /tmp/sel_system_file /system/priv-app/MtkTelephonyAssist/MtkTelephonyAssist.apk security.selinux
+write /home/durian/Desktop/gsi_work/privapp-permissions-mediatek.xml /system/etc/permissions/privapp-permissions-mediatek.xml
+sif /system/etc/permissions/privapp-permissions-mediatek.xml mode 0100644
+sif /system/etc/permissions/privapp-permissions-mediatek.xml uid 0
+sif /system/etc/permissions/privapp-permissions-mediatek.xml gid 0
+ea_set -f /tmp/sel_system_file /system/etc/permissions/privapp-permissions-mediatek.xml security.selinux
+write /home/durian/Desktop/gsi_work/plat_service_contexts.new /system/etc/selinux/plat_service_contexts
+sif /system/etc/selinux/plat_service_contexts mode 0100644
+sif /system/etc/selinux/plat_service_contexts uid 0
+sif /system/etc/selinux/plat_service_contexts gid 0
+ea_set -f /tmp/sel_system_file /system/etc/selinux/plat_service_contexts security.selinux
