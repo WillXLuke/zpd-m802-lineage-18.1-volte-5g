@@ -14,7 +14,13 @@ Working system image and artifacts for MediaTek **MT6853** tablet **ZPD-M802**
 
 ## Final image
 
-Large flashable images live in the local workspace (not in Git; GitHub file limit):
+Large flashable images live in the local workspace (not committed to Git because of
+GitHub's 100 MB file limit). The fastboot-flashable sparse image and checksum are
+attached to the GitHub release:
+
+https://github.com/WillXLuke/zpd-m802-lineage-18.1-volte-5g/releases/tag/v1.0
+
+Local paths:
 
 ```
 /home/durian/Desktop/gsi_work/ZPD-M802_lineage-18.1-20240121-UNOFFICIAL-arm64_bvS_5G_VoLTE.img
@@ -95,4 +101,4 @@ thresholds `[-125, -115, -105, -95]` dBm → RG -104 maps to 3 bars.
 - No stock ROM/firmware backup; vendor partition left stock.
 - Modem NV also has `SBP_HVOLTE_ENABLE=1` and `SBP_CT_HVOLTE_DEFAULT_VOPS_MODE=1` set via `AT+ESBP=5`.
 - Platform signing keys are NOT in this repository.
-- Large `.img` files are intentionally ignored by Git; keep them locally or attach as release assets.
+- Large `.img` files are intentionally ignored by Git; flashable sparse image + SHA256 are attached to release `v1.0`, raw image remains local.
